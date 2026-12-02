@@ -1,0 +1,22 @@
+name: log-admins
+
+on:
+  push:
+    paths:
+      - admins.json
+  workflow_dispatch:
+
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mostrar admins.json
+        run: |
+          echo "=== commit ${{ github.sha }} ==="
+          echo "=== autor ${{ github.actor }} ==="
+          cat admins.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: admins-${{ github.run_number }}
+          path: admins.json
